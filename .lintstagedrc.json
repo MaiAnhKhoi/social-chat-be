@@ -1,0 +1,4 @@
+{
+  "*.ts": ["oxlint --type-aware --deny-warnings --fix", "prettier --write"],
+  "*.{json,md,yml,yaml}": ["prettier --write"]
+}
