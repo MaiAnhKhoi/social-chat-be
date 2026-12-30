@@ -1,12 +1,19 @@
 import { Controller, Get } from '@nestjs/common';
-import { AppService } from './app.service.js';
+import { ConfigService } from '@nestjs/config';
 
 @Controller()
 export class AppController {
-  constructor(private readonly appService: AppService) {}
+  constructor(private readonly configService: ConfigService) {}
 
   @Get()
-  getHello(): string {
-    return this.appService.getHello();
+  getHello() {
+    const port = this.configService.get<number>('PORT');
+    const databaseUrl = this.configService.get<string>('DATABASE_URL');
+
+    return {
+      port: port,
+      databaseUrl: databaseUrl,
+      nodeENV: this.configService.get<string>('NODE_ENV'),
+    };
   }
 }
